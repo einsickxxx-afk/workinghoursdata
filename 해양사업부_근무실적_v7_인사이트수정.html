@@ -2706,7 +2706,7 @@ function renderDeptRanking(org, activeTeam, teamGroups, prevTeamGroups){
   const prevOrgAvg = org.prevAvg;
   const mutedDelta = (txt) => `<span class="hbar-delta" style="color:var(--muted)">${txt}</span>`;
   const deltaHtml = (curAvg, prevAvg, t) => {
-     if(t && isReorg(t)) return '';
+     if(t && isReorg(t)) return mutedDelta('조직개편으로 비교 불가');
      if(prevAvg === null || prevAvg === undefined){
         if(!t || !hasPrev) return '';
         return mutedDelta(prevTeamGroups[t] ? '전월 1인 팀, 비교 생략' : '신설');
